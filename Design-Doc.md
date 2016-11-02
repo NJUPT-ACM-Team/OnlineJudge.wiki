@@ -19,6 +19,7 @@ The previous [Online Judge for NJUPT](http://acm.njupt.edu.cn) was developed abo
 
 Here is the flow chart
 
+[[images/noj_flow_chart.png]]
 
 ## Details
 * [Frontend Design](Frontend Design)
