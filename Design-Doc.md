@@ -16,6 +16,7 @@ The previous [Online Judge for NJUPT](http://acm.njupt.edu.cn) was developed abo
 * **Judging node** has two types - local judge and virtual judge. It retrieves submitted code from message queue, comparing output to testing data by executing the code or using crawler to submit it to other OJs to get results. In local judge, we need a judging core module here to start a sandbox environment to run the code safely. Judging node can be extended by starting more instants.
 * **Daemon** is a daemon service combination running in the background. it contains various services like monitoring status of the system, updating status of submission by the received result from judging nodes etc.
 * Each module is running in a separated Docker container for convenience of deployment and modularization.
+[[images/noj_flow_chart.png]]
 
 ## Details
 * [Frontend Design](Frontend Design)
