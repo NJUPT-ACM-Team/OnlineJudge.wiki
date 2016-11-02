@@ -9,13 +9,17 @@ The previous [Online Judge for NJUPT](http://acm.njupt.edu.cn) was developed abo
 * Separation of frontend and backend. Backend only provides RESTful APIs.
 
 ## General
-* The whole project consists of two parts - **Frontend** and **Backend**. And Backend are formed by four parts - **Web backend**, **Database**, **Judging node** and **Daemon**.
+* The whole project consists of two major parts - **Frontend** and **Backend**. And Backend are formed by four modules - **Web backend**, **Database**, **Judging node** and **Daemon**.
 * **Frontend** focused on the interaction logic with users and display/submit data based on the APIs provided by the backend.
 * **Web Backend** provides RESTful APIs for frontend, like retrieving description of problems, list of problems and contests, information of contest, and also submitting code etc.
 * **Database** consists an RDBMS(like MySQL), a in-memory NoSQL(like Redis) and a message queue broker(like RabbitMQ).
 * **Judging node** has two types - local judge and virtual judge. It retrieves submitted code from message queue, comparing output to testing data by executing the code or using crawler to submit it to other OJs to get results. In local judge, we need a judging core module here to start a sandbox environment to run the code safely. Judging node can be extended by starting more instants.
 * **Daemon** is a daemon service combination running in the background. it contains various services like monitoring status of the system, updating status of submission by the received result from judging nodes etc.
 * Each module is running in a separated Docker container for convenience of deployment and modularization.
+
+Here is the flow chart
+
+[[images/noj_flow_chart.png]]
 
 ## Details
 * [Frontend Design](Frontend Design)
