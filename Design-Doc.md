@@ -9,7 +9,7 @@ The previous [Online Judge for NJUPT](http://acm.njupt.edu.cn) was developed abo
 * Separation of frontend and backend. Backend only provides RESTful APIs.
 
 ## General
-* The whole project consists of two parts - **Frontend** and **Backend**. And Backend are formed by four parts - **Web backend**, **Database**, **Judging node** and **Daemon**.
+* The whole project consists of two major parts - **Frontend** and **Backend**. And Backend are formed by four modules - **Web backend**, **Database**, **Judging node** and **Daemon**.
 * **Frontend** focused on the interaction logic with users and display/submit data based on the APIs provided by the backend.
 * **Web Backend** provides RESTful APIs for frontend, like retrieving description of problems, list of problems and contests, information of contest, and also submitting code etc.
 * **Database** consists an RDBMS(like MySQL), a in-memory NoSQL(like Redis) and a message queue broker(like RabbitMQ).
