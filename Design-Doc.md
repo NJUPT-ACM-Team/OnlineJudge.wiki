@@ -14,7 +14,7 @@ The previous [Online Judge for NJUPT](http://acm.njupt.edu.cn) was developed abo
 * **Web Backend** provides RESTful APIs for frontend, like retrieving description of problems, list of problems and contests, information of contest, and also submitting code etc.
 * **Database** consists an RDBMS(like MySQL), a in-memory NoSQL(like Redis) and a message queue broker(like RabbitMQ).
 * **Judging node** has two types - local judge and virtual judge. It retrieves submitted code from message queue, comparing output to testing data by executing the code or using crawler to submit it to other OJs to get results. In local judge, we need a judging core module here to start a sandbox environment to run the code safely. Judging node can be extended by starting more instants.
-* **Daemon** is a daemon service combination running in the background. it contains various services like monitoring status of the system, updating status of submission by the received result from judging nodes etc.
+* **Daemon** is a daemon service combination running in the background. it contains various services like monitoring status of the system, updating status of submission by receiving result from judging nodes etc.
 * Each module is running in a separated Docker container for convenience of deployment and modularization.
 
 Here is the flow chart
