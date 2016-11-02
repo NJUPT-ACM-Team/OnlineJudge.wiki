@@ -1,11 +1,22 @@
 # Design Doc for Online Judge
 ## Background
-The old [Online Judge for NJUPT](http://acm.njupt.edu.cn) was developed about 6 years ago. It is written in Java and deployed on Windows. Its code is hard to read and lacks of management due to some reasons. The only thing we can do is to reboot the server when it went down occasionally. So we are planning to develop a new generation online judge system with new technology stack support.
+The previous [Online Judge for NJUPT](http://acm.njupt.edu.cn) was developed about 6 years ago. It was written in Java and deployed on Windows. Its code is hard to read and lacks of documentation. The only thing we can do is to reboot the server when it went down occasionally. So we are planning to develop a new generation online judge system with new technology stack support.
+
 ## Objective
+* Classic OJ functions like Local Judge, Virtual Judge, DIY Contest, Formal Contest.
+* Modularization. Designed for distributed deployment.
+* Fast deployment and convenient extending of judging node.
+* Separation of frontend and backend. Backend only provides RESTful APIs.
 
 ## General
-* Here
+* The whole project consists of two parts - **Frontend** and **Backend**. And Backend are formed by four parts - **Web backend**, **Database**, **Judging node** and **Daemon**.
+* **Frontend** focused on the interaction logic with users and display/submit data based on the APIs provided by the backend.
+* **Web Backend** provides RESTful APIs for frontend, like retrieving description of problems, list of problems and contests, information of contest, and also submitting code etc.
+* **Database** consists an RDBMS(like MySQL), a in-memory NoSQL(like Redis) and a message queue broker(like RabbitMQ).
+* **Judging node** has two types - local judge and virtual judge. It retrieves submitted code from message queue, comparing output to testing data by executing the code or using crawler to submit it to other OJs to get results. In local judge, we need a judging core module here to start a sandbox environment to run the code safely. Judging node can be extended by starting more instants.
+* **Daemon** is a daemon service combination running in the background. it contains various services like monitoring status of the system, updating status of submission by the received result from judging nodes etc.
+* Each module is running in a separated Docker container for convenience of deployment and modularization.
 
 ## Details
-* [Frontend design](Frontend Design)
-* [Backend design](Backend Design)
+* [Frontend Design](Frontend Design)
+* [Backend Design](Backend Design)
