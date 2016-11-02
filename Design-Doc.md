@@ -17,7 +17,8 @@ The previous [Online Judge for NJUPT](http://acm.njupt.edu.cn) was developed abo
 * **Daemon** is a daemon service combination running in the background. it contains various services like monitoring status of the system, updating status of submission by the received result from judging nodes etc.
 * Each module is running in a separated Docker container for convenience of deployment and modularization.
 
-Here is the flow chart:
+Here is the flow chart
+
 [[images/noj_flow_chart.png]]
 
 ## Details
