@@ -21,6 +21,27 @@ Here is the flow chart
 
 [[images/noj_flow_chart.png]]
 
+## Technology Stack
+
+### Frontend
+TBD
+
+### Backend
+Programming Language:
+* Python (Backend develop, Test)
+* C/C++ (Judging node core)
+
+Application:
+* RabbitMQ (Message Queue)
+* MariaDB (RDBMS)
+* Redis (NoSQL, In-memory DB, cache)
+* Docker (Container)
+* Nginx (Web Server)
+
+Libraries:
+* gPRC (An RPC library and framework)
+* protobuf (Google's data interchange format)
+
 ## Details
 * [Frontend Design](Frontend Design)
 * [Backend Design](Backend Design)
