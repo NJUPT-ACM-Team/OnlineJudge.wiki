@@ -165,5 +165,6 @@ message SubmitResponse {
   
   required Result result = 1;
   optional string hint = 2;
+  optional int32 submission_id;
 }
 ```
