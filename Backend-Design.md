@@ -10,7 +10,7 @@ Web backend provides RESTful JSON/HTTP APIs for the frontend. It has multiple mo
 * Init `/api/inline/login/init`
 ```
 Method: GET
-message LoginInitSent {
+message LoginInitRequest {
   required string msg = 1 [default = "Hello NOJ!"];
 }
 
@@ -25,7 +25,7 @@ message LoginInitResponse {
 ```
 Method: POST
 // message to send
-message LoginValidationSent {
+message LoginValidationRequest {
   required string username = 1;
   // key is generated from password hashed with salt 
   required bytes key = 2;
@@ -51,7 +51,7 @@ message LoginValidationResponse {
 ```
 Method: GET
 // message to send
-message ListProblemsSent {
+message ListProblemsRequest {
   required int32 offset = 1 [default = 0];
   required int32 per_page = 2 [default = 25];
   required int32 current_page = 3 [default = 1];
@@ -103,7 +103,7 @@ message ListProblemsResponse {
 ```
 Method: GET
 // message to send
-message ShowProblemSent {
+message ShowProblemRequest {
   required int32 problem_id = 1;
 
   enum Element {
@@ -149,7 +149,7 @@ message ShowProblemResponse {
 ```
 Method: POST
 // message to send
-message SubmitSent {
+message SubmitRequest {
   required int32 problem_id = 1;
   required string code = 2;
   required int32 language_code = 3;
