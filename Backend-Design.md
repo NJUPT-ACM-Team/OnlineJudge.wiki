@@ -43,7 +43,7 @@ message LoginValidationResponse {
 ```
 
 #### list problems
-* List problems
+* List problems `/api/inline/list_problems`
 ```
 message ListProblemsSent {
   required int32 offset = 1 [default = 0];
