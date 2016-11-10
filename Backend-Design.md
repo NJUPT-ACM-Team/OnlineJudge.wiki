@@ -165,6 +165,10 @@ message SubmitResponse {
   
   required Result result = 1;
   optional string hint = 2;
-  optional int32 submission_id;
+  optional int32 submission_id = 3;
 }
+```
+* submit status `/api/inline/problem/status`
+```
+
 ```
