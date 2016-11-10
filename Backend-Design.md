@@ -1,5 +1,5 @@
 # Backend Design
-I will use definition of protobuf to describe APIs.
+We will use definition of protobuf to describe APIs.
 
 ## Web Backend
 Web backend provides RESTful JSON/HTTP APIs for the frontend. It has multiple modules to offer collections of APIs with different functionality.
