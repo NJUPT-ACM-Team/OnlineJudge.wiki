@@ -6,7 +6,7 @@ Web backend provides RESTful JSON/HTTP APIs for the frontend. It has multiple mo
 
 ### API design
 
-#### login `/api/v1.0/login`
+#### login `/api/inline/login`
 * Init
 ```
 message LoginInitSent {
@@ -46,14 +46,36 @@ message LoginValidationResponse {
 * List problems
 ```
 message ListProblemsSent {
+  required int offset = 1;
+  required int per_page = 2;
+  required int current_page = 3;
   
+  enum Preview {
+    ID = 0;
+    TITLE = 1;
+    SOURCE = 2;
+    AC_SUBMISSION = 3;
+    TOTAL_SUBMISSION = 4;
+    OJ = 5;
+    VJ_ID = 6;
+  }
+  required bool need_all_preview = 4 [default = true];
+  optional repeated Preview info_needed = 5;
 }
 
 message ListProblemsResponse {
   message PerLine {
     optional int32 id = 1;
     optional string title = 2;
-    
+    optional string source = 3;
+    optional int ac_submission = 4;
+    optional int total_submission = 5;
+    optional string oj = 6;
+    optional string vj_id = 7;
   }
+
+  repeated PerLine lines = 1;
+  required int total_pages = 2;
+  required int current_page = 3;
 }
 ```
