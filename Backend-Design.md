@@ -16,7 +16,7 @@ message LoginInitSent {
 message LoginInitResponse {
   required bytes salt = 1;
   // If captcha needed.
-  required bool captcha = 2;
+  required bool is_captcha = 2;
 }
 ```
 
@@ -46,11 +46,12 @@ message LoginValidationResponse {
 * List problems
 ```
 message ListProblemsSent {
-  required int offset = 1;
-  required int per_page = 2;
-  required int current_page = 3;
+  required int32 offset = 1 [default = 0];
+  required int32 per_page = 2;
+  required int32 current_page = 3;
   
-  enum Preview {
+  // elements we need to display
+  enum Element {
     ID = 0;
     TITLE = 1;
     SOURCE = 2;
@@ -59,8 +60,19 @@ message ListProblemsSent {
     OJ = 5;
     VJ_ID = 6;
   }
-  required bool need_all_preview = 4 [default = true];
-  optional repeated Preview info_needed = 5;
+  required bool if_need_all_elements = 4 [default = true];
+  repeated Element elements_needed = 5;
+
+  required Element order_by = 6 [default = ID];
+  required bool is_desc = 7 [default = false];
+
+  // parameters to filter problems.
+  message Filter {
+    optional string oj = 1;
+    optional int32 id = 2;
+    optional string search = 3;
+  }
+  optional Filter filter = 8;
 }
 
 message ListProblemsResponse {
@@ -68,14 +80,14 @@ message ListProblemsResponse {
     optional int32 id = 1;
     optional string title = 2;
     optional string source = 3;
-    optional int ac_submission = 4;
-    optional int total_submission = 5;
+    optional int32 ac_submission = 4;
+    optional int32 total_submission = 5;
     optional string oj = 6;
     optional string vj_id = 7;
   }
 
   repeated PerLine lines = 1;
-  required int total_pages = 2;
-  required int current_page = 3;
+  required int32 total_pages = 2;
+  required int32 current_page = 3;
 }
 ```
