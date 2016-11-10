@@ -6,11 +6,12 @@ Web backend provides RESTful JSON/HTTP APIs for the frontend. It has multiple mo
 
 ### API design
 
-#### login `/api/inline/login`
-* Init
+#### login
+* Init `/api/inline/login/init`
 ```
+Method: GET
 message LoginInitSent {
-  
+  required string msg = 1 [default = "Hello NOJ!"];
 }
 
 message LoginInitResponse {
@@ -20,8 +21,10 @@ message LoginInitResponse {
 }
 ```
 
-* Validate
+* Validate `/api/inline/login/validate`
 ```
+Method: POST
+// message to send
 message LoginValidationSent {
   required string username = 1;
   // key is generated from password hashed with salt 
@@ -29,6 +32,7 @@ message LoginValidationSent {
   optional string captcha = 3;
 }
 
+// response
 message LoginValidationResponse {
   enum Result {
     SUCCESS = 0;
@@ -42,13 +46,15 @@ message LoginValidationResponse {
 }
 ```
 
-#### list problems
-* List problems `/api/inline/list_problems`
+#### problem
+* List problems `/api/inline/problem/list_problems`
 ```
+Method: GET
+// message to send
 message ListProblemsSent {
   required int32 offset = 1 [default = 0];
-  required int32 per_page = 2;
-  required int32 current_page = 3;
+  required int32 per_page = 2 [default = 25];
+  required int32 current_page = 3 [default = 1];
   
   // elements we need to display
   enum Element {
@@ -75,6 +81,7 @@ message ListProblemsSent {
   optional Filter filter = 8;
 }
 
+// response
 message ListProblemsResponse {
   message PerLine {
     optional int32 id = 1;
@@ -89,5 +96,74 @@ message ListProblemsResponse {
   repeated PerLine lines = 1;
   required int32 total_pages = 2;
   required int32 current_page = 3;
+}
+```
+
+* Show problem `/api/inline/problem/show_problem`
+```
+Method: GET
+// message to send
+message ShowProblemSent {
+  required int32 problem_id = 1;
+
+  enum Element {
+    TITLE = 0;
+    TIME_LIMIT = 1;
+    MEMORY_LIMIT = 2;
+    DESCRIPTION = 3;
+    INPUT = 4;
+    OUTPUT = 5;
+    SAMPLE_INPUT = 6;
+    SAMPLE_OUTPUT = 7;
+    SOURCE = 8;
+    HINT = 9;
+  }
+  required bool if_need_all_elements = 2 [default = true];
+  repeated Element elements_needed = 3;
+
+  message Language {
+    required string language;
+    required int32 code;
+  }
+  repeated Language languages = 4;
+}
+
+// response
+message ShowProblemResponse {
+  required int32 problem_id = 1;
+  
+  optional string title = 2;
+  optional int32 time_limit = 3;
+  optional int32 memory_limit = 4;
+  optional string input = 5;
+  optional string output = 6;
+  optional string sample_input = 7;
+  optional string sample_output = 8;
+  optional string source = 9;
+  optional string hint = 10;
+}
+
+```
+
+* submit code `/api/inline/problem/submit`
+```
+Method: POST
+// message to send
+message SubmitSent {
+  required int32 problem_id = 1;
+  required string code = 2;
+  required int32 language_code = 3;
+  required bool is_shared = 4 [default = false];
+}
+
+// response
+message SubmitResponse {
+  enum Result {
+    SUCCESS = 0;
+    ERROR = 1;
+  }
+  
+  required Result result = 1;
+  optional string hint = 2;
 }
 ```
