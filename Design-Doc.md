@@ -28,7 +28,8 @@ TBD
 
 ### Backend
 Programming Language:
-* Python (Backend develop, Test)
+* Go (Backend develop, Test)
+* Python (Test, Deployment)
 * C/C++ (Judging node core)
 
 Application:
