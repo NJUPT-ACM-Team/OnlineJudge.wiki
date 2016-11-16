@@ -24,7 +24,7 @@ Here is the flow chart
 ## Technology Stack
 
 ### Frontend
-TBD
+TBD (assigned to Xuekai)
 
 ### Backend
 Programming Language:
