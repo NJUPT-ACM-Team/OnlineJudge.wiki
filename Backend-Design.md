@@ -11,13 +11,13 @@ Web backend provides RESTful JSON/HTTP APIs for the frontend. It has multiple mo
 ```
 Method: GET
 message LoginInitRequest {
-  required string msg = 1 [default = "Hello NOJ!"];
+  string msg = 1 [default = "Hello NOJ!"];
 }
 
 message LoginInitResponse {
-  required bytes salt = 1;
+  bytes salt = 1;
   // If captcha needed.
-  required bool is_captcha = 2;
+  bool is_captcha = 2;
 }
 ```
 
@@ -26,10 +26,10 @@ message LoginInitResponse {
 Method: POST
 // message to send
 message LoginValidationRequest {
-  required string username = 1;
+  string username = 1;
   // key is generated from password hashed with salt 
-  required bytes key = 2;
-  optional string captcha = 3;
+  bytes key = 2;
+  string captcha = 3;
 }
 
 // response
@@ -41,8 +41,8 @@ message LoginValidationResponse {
     WRONG_CAPTCHA = 3;
   }
 
-  required Result result = 1;
-  optional string hint = 2;
+  Result result = 1;
+  string hint = 2;
 }
 ```
 
@@ -52,9 +52,9 @@ message LoginValidationResponse {
 Method: GET
 // message to send
 message ListProblemsRequest {
-  required int32 offset = 1 [default = 0];
-  required int32 per_page = 2 [default = 25];
-  required int32 current_page = 3 [default = 1];
+  int32 offset = 1 [default = 0];
+  int32 per_page = 2 [default = 25];
+  int32 current_page = 3 [default = 1];
   
   // elements we need to display
   enum Element {
@@ -66,36 +66,36 @@ message ListProblemsRequest {
     OJ = 5;
     VJ_ID = 6;
   }
-  required bool if_need_all_elements = 4 [default = true];
+  bool if_need_all_elements = 4 [default = true];
   repeated Element elements_needed = 5;
 
-  required Element order_by = 6 [default = ID];
-  required bool is_desc = 7 [default = false];
+  Element order_by = 6 [default = ID];
+  bool is_desc = 7 [default = false];
 
   // parameters to filter problems.
   message Filter {
-    optional string oj = 1;
-    optional int32 id = 2;
-    optional string search = 3;
+    string oj = 1;
+    int32 id = 2;
+    string search = 3;
   }
-  optional Filter filter = 8;
+  Filter filter = 8;
 }
 
 // response
 message ListProblemsResponse {
   message PerLine {
-    optional int32 id = 1;
-    optional string title = 2;
-    optional string source = 3;
-    optional int32 ac_submission = 4;
-    optional int32 total_submission = 5;
-    optional string oj = 6;
-    optional string vj_id = 7;
+    int32 id = 1;
+    string title = 2;
+    string source = 3;
+    int32 ac_submission = 4;
+    int32 total_submission = 5;
+    string oj = 6;
+    string vj_id = 7;
   }
 
-  repeated PerLine lines = 1;
-  required int32 total_pages = 2;
-  required int32 current_page = 3;
+  PerLine lines = 1;
+  int32 total_pages = 2;
+  int32 current_page = 3;
 }
 ```
 
@@ -104,7 +104,7 @@ message ListProblemsResponse {
 Method: GET
 // message to send
 message ShowProblemRequest {
-  required int32 problem_id = 1;
+  int32 problem_id = 1;
 
   enum Element {
     TITLE = 0;
@@ -118,29 +118,29 @@ message ShowProblemRequest {
     SOURCE = 8;
     HINT = 9;
   }
-  required bool if_need_all_elements = 2 [default = true];
+  bool if_need_all_elements = 2 [default = true];
   repeated Element elements_needed = 3;
 
   message Language {
-    required string language;
-    required int32 code;
+    string language;
+    int32 code;
   }
   repeated Language languages = 4;
 }
 
 // response
 message ShowProblemResponse {
-  required int32 problem_id = 1;
+  int32 problem_id = 1;
   
-  optional string title = 2;
-  optional int32 time_limit = 3;
-  optional int32 memory_limit = 4;
-  optional string input = 5;
-  optional string output = 6;
-  optional string sample_input = 7;
-  optional string sample_output = 8;
-  optional string source = 9;
-  optional string hint = 10;
+  string title = 2;
+  int32 time_limit = 3;
+  int32 memory_limit = 4;
+  string input = 5;
+  string output = 6;
+  string sample_input = 7;
+  string sample_output = 8;
+  string source = 9;
+  string hint = 10;
 }
 
 ```
@@ -150,10 +150,10 @@ message ShowProblemResponse {
 Method: POST
 // message to send
 message SubmitRequest {
-  required int32 problem_id = 1;
-  required string code = 2;
-  required int32 language_code = 3;
-  required bool is_shared = 4 [default = false];
+  int32 problem_id = 1;
+  string code = 2;
+  int32 language_code = 3;
+  bool is_shared = 4 [default = false];
 }
 
 // response
@@ -163,14 +163,65 @@ message SubmitResponse {
     ERROR = 1;
   }
   
-  required Result result = 1;
-  optional string hint = 2;
-  optional int32 submission_id = 3;
+  Result result = 1;
+  string hint = 2;
+  int32 submission_id = 3;
 }
 ```
 * submit status `/api/inline/problem/status`
 ```
+Method: GET
+// message to send
+message ListProblemsRequest {
+  int32 offset = 1 [default = 0];
+  int32 per_page = 2 [default = 25];
+  int32 current_page = 3 [default = 1];
+  
+  // elements we need to display
+  enum Element {
+    run_id = 0;
+    status = 1;
+    status_code = 2;
+    testcases_passed = 3;
+    submit_time = 4;
+    time_used = 5;
+    memory_used = 6;
+    language = 7;
+    ce_info = 8;
+    problem_id = 9;
+    
+  }
+  bool if_need_all_elements = 4 [default = true];
+  repeated Element elements_needed = 5;
 
+  Element order_by = 6 [default = ID];
+  bool is_desc = 7 [default = false];
+
+  // parameters to filter problems.
+  message Filter {
+    string oj = 1;
+    int32 id = 2;
+    string search = 3;
+  }
+  Filter filter = 8;
+}
+
+// response
+message ListProblemsResponse {
+  message PerLine {
+    int32 id = 1;
+    string title = 2;
+    string source = 3;
+    int32 ac_submission = 4;
+    int32 total_submission = 5;
+    string oj = 6;
+    string vj_id = 7;
+  }
+
+  PerLine lines = 1;
+  int32 total_pages = 2;
+  int32 current_page = 3;
+}
 ```
 
 ## Database Design
