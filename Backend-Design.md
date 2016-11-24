@@ -96,6 +96,8 @@ message ListProblemsResponse {
   PerLine lines = 1;
   int32 total_pages = 2;
   int32 current_page = 3;
+
+  repeated string ojs = 4;
 }
 ```
 
@@ -172,7 +174,7 @@ message SubmitResponse {
 ```
 Method: GET
 // message to send
-message ListProblemsRequest {
+message ListStatusRequest {
   int32 offset = 1 [default = 0];
   int32 per_page = 2 [default = 25];
   int32 current_page = 3 [default = 1];
@@ -199,32 +201,37 @@ message ListProblemsRequest {
 
   // parameters to filter problems.
   message Filter {
-    string oj = 1;
-    int32 id = 2;
-    string search = 3;
+    string username = 1;
+    string oj_name = 2;
+    int32 pid = 3;
+    string result = 4;
+    string language = 5;
   }
   Filter filter = 8;
 }
 
 // response
-message ListProblemsResponse {
+message ListStatusResponse {
   message PerLine {
-    int run_id = 1;
-    problem_id = 2;
-    status = 3;
-    status_code = ;
-    testcases_passed = 4;
-    submit_time = 5;
-    time_used = 6;
-    memory_used = 7;
-    language = 8;
-    ce_info = 9;
-    is_shared = 10;
+    int64 run_id = 1;
+    string problem_id = 2;
+    string status = 3;
+    string status_code = 4;
+    int32 testcases_passed = 5;
+    google.protobuf.Timestamp submit_time = 6;
+    int32 time_used = 7;
+    int32 memory_used = 8;
+    string language = 9;
+    string ce_info = 10;
+    bool is_shared = 11;
   }
 
   PerLine lines = 1;
   int32 total_pages = 2;
   int32 current_page = 3;
+
+  repeated string ojs = 4;
+  repeated string languages = 5;
 }
 ```
 
