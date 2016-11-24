@@ -180,16 +180,16 @@ message ListProblemsRequest {
   // elements we need to display
   enum Element {
     run_id = 0;
-    status = 1;
-    status_code = 2;
-    testcases_passed = 3;
-    submit_time = 4;
-    time_used = 5;
-    memory_used = 6;
-    language = 7;
-    ce_info = 8;
-    problem_id = 9;
-    
+    problem_id = 1;
+    status = 2;
+    status_code = 3;
+    testcases_passed = 4;
+    submit_time = 5;
+    time_used = 6;
+    memory_used = 7;
+    language = 8;
+    ce_info = 9;
+    is_shared = 10;
   }
   bool if_need_all_elements = 4 [default = true];
   repeated Element elements_needed = 5;
@@ -209,13 +209,17 @@ message ListProblemsRequest {
 // response
 message ListProblemsResponse {
   message PerLine {
-    int32 id = 1;
-    string title = 2;
-    string source = 3;
-    int32 ac_submission = 4;
-    int32 total_submission = 5;
-    string oj = 6;
-    string vj_id = 7;
+    int run_id = 1;
+    problem_id = 2;
+    status = 3;
+    status_code = ;
+    testcases_passed = 4;
+    submit_time = 5;
+    time_used = 6;
+    memory_used = 7;
+    language = 8;
+    ce_info = 9;
+    is_shared = 10;
   }
 
   PerLine lines = 1;
