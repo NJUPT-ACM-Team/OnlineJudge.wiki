@@ -24,7 +24,16 @@ Here is the flow chart
 ## Technology Stack
 
 ### Frontend
-TBD (assigned to Xuekai)
+Programming Language:
+* HTML (Markup language)
+* CSS (Style sheet language)
+* Javascript (logic side for frontend)
+
+Application
+* webpack (module bundler)
+
+Libraries:
+* vue (a progressive framework for building user interfaces)
 
 ### Backend
 Programming Language:
